@@ -1,0 +1,21 @@
+flowchart TD
+    subgraph GitHub
+        A[GitHub Workflow] -->|Captures| B[Log Files]
+        B -->|Passes to| C[Voltaflow Action]
+    end
+    
+    subgraph Voltaflow
+        C -->|Sends| D[Log Content]
+        G[Formatted Response] -->|Posted as| H[PR Comment]
+    end
+    
+    subgraph Deepseek
+        D -->|Analyzed by| E[Deepseek AI]
+        E -->|Generates| F[Interpretation]
+    end
+    
+    F -->|Formatted as| G
+    
+    style GitHub fill:#f9f9f9,stroke:#333,stroke-width:2px
+    style Voltaflow fill:#d1e7dd,stroke:#333,stroke-width:2px
+    style Deepseek fill:#e2e3e5,stroke:#333,stroke-width:2px

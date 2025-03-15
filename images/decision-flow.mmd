@@ -1,0 +1,33 @@
+flowchart TD
+    A[Start Voltaflow Action] --> B{Validate Inputs}
+    B -->|Missing GitHub Token| C[Fail with Error: Missing GitHub Token]
+    B -->|Missing Deepseek API Key| D[Fail with Error: Missing API Key]
+    B -->|All Required Inputs Present| E{Check Log Content}
+    
+    E -->|Log Content Provided| F[Process Logs]
+    E -->|No Log Content| G[Generate Default Message]
+    G --> F
+    
+    F --> H{Call Deepseek API}
+    H -->|API Error| I[Fail with API Error Message]
+    H -->|Success| J[Format Response]
+    
+    J --> K{Has PR Context?}
+    K -->|Yes| L[Post Comment to PR]
+    K -->|No| M[Output to Console]
+    
+    L --> N[Set Action Output]
+    M --> N
+    
+    N --> O[End Action]
+    
+    C --> O
+    D --> O
+    I --> O
+    
+    style A fill:#d1e7dd,stroke:#198754
+    style O fill:#d1e7dd,stroke:#198754
+    style C fill:#f8d7da,stroke:#dc3545
+    style D fill:#f8d7da,stroke:#dc3545
+    style I fill:#f8d7da,stroke:#dc3545
+    style B,E,H,K fill:#fff3cd,stroke:#ffc107

@@ -1,0 +1,25 @@
+sequenceDiagram
+    participant GW as GitHub Workflow
+    participant VA as Voltaflow Action
+    participant DS as Deepseek API
+    participant GH as GitHub API
+
+    GW->>VA: Pass log content
+    Note over VA: Validate inputs
+    
+    VA->>DS: Send log content with system prompt
+    activate DS
+    Note over DS: Process and analyze logs
+    DS-->>VA: Return interpretation
+    deactivate DS
+    
+    Note over VA: Format interpretation as markdown
+    
+    VA->>GH: Post comment on PR
+    activate GH
+    GH-->>VA: Confirm comment posted
+    deactivate GH
+    
+    VA-->>GW: Return interpretation as output
+
+    note over VA,GW: Action completes successfully

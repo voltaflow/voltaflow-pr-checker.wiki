@@ -1,0 +1,26 @@
+flowchart TD
+    subgraph "GitHub Action Runner"
+        A[Action Entry Point] --> B[Input Processor]
+        B --> C[Deepseek API Client]
+        C --> D[Response Formatter]
+        D --> E[GitHub API Client]
+    end
+
+    subgraph "External Services"
+        F[Deepseek API] <--> C
+        E <--> G[GitHub API]
+    end
+
+    subgraph "Input/Output"
+        H[Log Files] --> B
+        E --> I[PR Comment]
+        D --> J[Action Output]
+    end
+
+    classDef runner fill:#e1f5fe,stroke:#01579b,stroke-width:2px
+    classDef external fill:#fff8e1,stroke:#ff6f00,stroke-width:2px
+    classDef io fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    
+    class A,B,C,D,E runner
+    class F,G external
+    class H,I,J io
